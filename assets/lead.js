@@ -5,7 +5,7 @@ window.GR=(function(){
     endpoint:'',   // прийом заявок. Порожньо = тестовий режим
     key:'',        // ключ джерела заявок
     pixel:'',      // Meta Pixel Green Rest (ID не секрет); порожньо = не вантажити
-    done:'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#0B2D1C"/><path d="m18 33 9.5 9.5L46 23" stroke="#F0D58A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Дякуємо, заявку отримано</h2><p>Менеджер звʼяжеться з вами і надішле презентацію.</p>',
+    done:'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#0C2D1C"/><path d="m18 33 9.5 9.5L46 23" stroke="#FFE1CF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Дякуємо, заявку отримано</h2><p>Менеджер звʼяжеться з вами і надішле презентацію.</p>',
     check:'<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
   };
   var previewHost=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);

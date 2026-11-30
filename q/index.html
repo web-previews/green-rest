@@ -3,52 +3,35 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Green Rest — отримайте презентацію проєктів</title>
+<title>Отримайте Презентацію Green Rest</title>
 <meta name="description" content="Дайте відповідь на два питання, і менеджер надішле презентацію проєктів Green Rest."/>
 <meta name="robots" content="noindex, nofollow"/>
-<meta name="theme-color" content="#0B2D1C"/>
-<link rel="preload" href="../assets/fonts/roxborough.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="../assets/brand.css?v=1"/>
-<style>
-body{position:relative;isolation:isolate;min-height:100vh;display:flex;flex-direction:column}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--green) url(../assets/hero.webp) 60% 50%/cover no-repeat}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,45,28,.84) 0,rgba(11,45,28,.72) 50%,rgba(11,45,28,.92) 100%)}
-.hd{position:static;background:transparent;border:0;backdrop-filter:none}
-.hd img{height:30px}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(8px,2vw,24px) 0 clamp(24px,5vw,56px)}
-.intro{text-align:center;margin:0 auto clamp(20px,3vw,32px);width:min(720px,100% - 32px)}
-.intro h1{margin:0 0 12px;font-size:clamp(32px,7vw,54px)}
-.intro .lead{margin:0 auto;color:var(--mute-d);font-size:clamp(16px,2vw,19px);max-width:30em}
-.qw{width:min(600px,100% - 32px);margin:0 auto}
-.foot{background:transparent;border:0;padding:0 0 28px;text-align:center}
-.foot .wrap{justify-items:center}
-.foot p{font-size:13px;opacity:.85}
-</style>
+<meta name="theme-color" content="#0C2D1C"/>
+<link rel="preload" href="../assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="../assets/brand.css?v=2"/>
 </head>
-<body class="dk">
-<header class="hd c"><div class="wrap"><a href="./" aria-label="Green Rest"><img src="../assets/logo-cream.png" alt="Green Rest" width="199" height="30"/></a></div></header>
+<body>
+<div class="cover" role="img" aria-label="Green Rest Family серед карпатського лісу"></div>
+<main class="col">
+  <img class="logo" src="../assets/logo-round.jpg" alt="Green Rest" width="120" height="120"/>
+  <h1>Інвестуйте В Мережу Green Rest</h1>
+  <p class="lead">Готельна нерухомість у Карпатах. Дайте відповідь на кілька питань, і менеджер надішле презентацію проєктів.</p>
 
-<main>
-  <div class="intro">
-    <h1>Інвестуйте в мережу Green Rest</h1>
-    <p class="lead">Готельна нерухомість у Карпатах. Дайте відповідь на кілька питань, і менеджер надішле презентацію проєктів.</p>
-  </div>
-  <div class="qw"><div class="fc" aria-live="polite">
+  <div class="qcard" aria-live="polite">
     <form id="qf" novalidate>
       <div id="qbody"></div>
       <input type="text" class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"/>
     </form>
-  </div></div>
+  </div>
+
+  <footer class="foot">
+    <p>Прогнозована дохідність не гарантується. Інформація на сторінці не є публічною офертою або індивідуальною інвестиційною рекомендацією. Інвестиції пов’язані з ризиками.</p>
+    <p><a href="../privacy.html">Політика конфіденційності</a></p>
+  </footer>
 </main>
 
-<footer class="foot"><div class="wrap">
-  <p>Прогнозована дохідність не гарантується. Інформація на сторінці не є публічною офертою або індивідуальною інвестиційною рекомендацією. Інвестиції пов’язані з ризиками.</p>
-  <p><a href="../privacy.html">Політика конфіденційності</a></p>
-</div></footer>
-
-<script src="../assets/lead.js?v=2"></script>
-<script src="../assets/quiz.js?v=1" data-privacy="../privacy.html"></script>
-<script>GR.glue(document.querySelector('.intro'))</script>
+<script src="../assets/lead.js?v=3"></script>
+<script src="../assets/quiz.js?v=3" data-privacy="../privacy.html"></script>
 </body>
 </html>

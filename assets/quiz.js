@@ -2,7 +2,7 @@
 (function(){
   var privacy=(document.currentScript&&document.currentScript.dataset.privacy)||'privacy.html';
   var steps=[
-    {id:'project', type:'single', title:'Який проєкт вас цікавить?', opts:['Green Rest Family. Запуск у IV кв. 2026 року','Green Rest Seven. Старт продажів','Обидва проєкти']},
+    {id:'project', type:'single', title:'Який проєкт вас цікавить?', opts:['Green Rest Family — запуск у IV кв. 2026 року','Green Rest Seven — старт продажів','Обидва проєкти']},
     {id:'budget', type:'single', title:'Який бюджет інвестиції ви розглядаєте?', opts:['До $100 000','$100 000–150 000','$150 000–200 000','Понад $200 000']},
     {id:'contacts', type:'form', title:'Куди надіслати презентацію?', sub:'Залиште контакти, і менеджер звʼяжеться з вами.'}
   ];
@@ -11,7 +11,7 @@
 
   function render(){
     var s=steps[cur], total=steps.length, html='';
-    html+='<div class="q-top"><span>Крок '+(cur+1)+' з '+total+'</span><span>Green Rest</span></div>';
+    html+='<div class="q-top"><span>Крок '+(cur+1)+' з '+total+'</span></div>';
     html+='<div class="bar" aria-hidden="true"><i style="transform:scaleX('+((cur+1)/total)+')"></i></div>';
     html+='<h2 class="q-t">'+esc(s.title)+'</h2>'+(s.sub?'<p class="q-s">'+esc(s.sub)+'</p>':'<p class="q-s" style="margin:0 0 14px"></p>');
     if(s.type==='single'){
@@ -27,7 +27,7 @@
     html+='<p class="err" id="err" role="alert"></p>';
     html+='<div class="q-nav"><button type="button" class="back" id="back" aria-label="Назад"'+(cur===0?' hidden':'')+'>←</button>'+(s.type==='form'?'<button type="button" class="btn" id="next">Отримати презентацію</button>':'')+'</div>';
     if(s.type==='form') html+='<p class="fine">Натискаючи кнопку, ви погоджуєтесь з <a href="'+esc(privacy)+'" target="_blank" rel="noopener">політикою конфіденційності</a>.</p>';
-    body.innerHTML=html; GR.glue(body);
+    body.innerHTML=html; 
     bind(s);
   }
 
@@ -53,7 +53,7 @@
     busy=true; btn.disabled=true; btn.textContent='Надсилаємо…';
     var ok=await GR.send({variant:'quiz',name:nm.trim(),phone:ph.trim(),project:ans.project,budget:ans.budget});
     busy=false;
-    if(ok){ body.innerHTML='<div class="done">'+GR.done+'</div>'; GR.glue(body); form.onsubmit=function(e){e.preventDefault()}; }
+    if(ok){ body.innerHTML='<div class="done">'+GR.done+'</div>';  form.onsubmit=function(e){e.preventDefault()}; }
     else { btn.disabled=false; btn.textContent='Отримати презентацію'; err.textContent='Не вдалося надіслати. Спробуйте ще раз або напишіть нам напряму.'; }
   }
 
