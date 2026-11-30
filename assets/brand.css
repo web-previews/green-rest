@@ -18,7 +18,7 @@
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#FBEAE0 url(bg-beige.webp) center top/cover fixed;color:var(--green);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:linear-gradient(rgba(255,252,249,.62),rgba(255,252,249,.62)),#FFF3EA url(bg-beige.webp) center top/cover fixed;color:var(--green);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:3px}
 img,iframe{max-width:100%}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
@@ -127,3 +127,14 @@ h2{font-size:clamp(32px,4.4vw,52px)}
   .facts b{flex:none;min-width:5.4em;margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* коротка сторінка: обкладинка, заголовок, відео, форма */
+.cover{height:clamp(170px,28vh,320px);background:var(--green) url(hero.webp) center 40%/cover no-repeat}
+.col{width:min(700px,100% - 40px);margin-inline:auto;padding:clamp(28px,5vw,48px) 0 0}
+.col h1{font-size:clamp(34px,6.4vw,54px)}
+.col .lead{margin:16px 0 14px;font-size:clamp(19px,3.4vw,22px)}
+.note{margin:0 0 24px;color:var(--ink-85);font-size:17px}
+.video.inline{width:100%;margin:0 0 32px;box-shadow:0 18px 50px rgba(12,45,28,.2)}
+.fc.plain{background:transparent;border:0;box-shadow:none;padding:0}
+.disc{margin:40px 0 0;padding:0 0 48px;color:var(--ink-85);font-size:14px;line-height:1.5}
+.disc p{margin:0 0 10px}

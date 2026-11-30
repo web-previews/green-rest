@@ -1,13 +1,13 @@
-/* Квіз Green Rest: проєкт, бюджет, контакти. Питання як у їхній формі form.green-rest.com.ua. Потребує lead.js. */
+/* Квіз Green Rest: проєкт, бюджет, контакти. Питання як у їхній лід-формі Facebook. Потребує lead.js. */
 (function(){
   var privacy=(document.currentScript&&document.currentScript.dataset.privacy)||'privacy.html';
   var steps=[
-    {id:'project', type:'single', title:'Який проєкт вас цікавить?', opts:['Green Rest Family — запуск у IV кв. 2026 року','Green Rest Seven — старт продажів','Обидва проєкти']},
-    {id:'budget', type:'single', title:'Який бюджет інвестиції ви розглядаєте?', opts:['До $100 000','$100 000–150 000','$150 000–200 000','Понад $200 000']},
+    {id:'timing', type:'single', title:'Через який час розглядаєте інвестування?', opts:['до місяця','1-2 місяці','3-4 місяці','4+ місяці']},
+    {id:'budget', type:'single', title:'Орієнтований бюджет інвестицій', opts:['До $100 000','$100 000–150 000','$150 000–200 000','Понад $200 000']},
     {id:'contacts', type:'form', title:'Куди надіслати презентацію?', sub:'Залиште контакти, і менеджер звʼяжеться з вами.'}
   ];
   var esc=GR.esc, body=document.getElementById('qbody'), form=document.getElementById('qf'), cur=0, busy=false,
-      ans={project:'',budget:'',name:'',phone:''};
+      ans={timing:'',budget:'',name:'',phone:''};
 
   function render(){
     var s=steps[cur], total=steps.length, html='';
@@ -51,7 +51,7 @@
     if(!GR.validName(nm)){ err.textContent='Введіть ваше імʼя (мінімум 2 літери).'; document.getElementById('nm').focus(); return }
     if(!GR.validPhone(ph)){ err.textContent='Введіть номер телефону у форматі +380 XX XXX XX XX.'; document.getElementById('ph').focus(); return }
     busy=true; btn.disabled=true; btn.textContent='Надсилаємо…';
-    var ok=await GR.send({variant:'quiz',name:nm.trim(),phone:ph.trim(),project:ans.project,budget:ans.budget});
+    var ok=await GR.send({variant:'quiz',name:nm.trim(),phone:ph.trim(),timing:ans.timing,budget:ans.budget});
     busy=false;
     if(ok){ body.innerHTML='<div class="done">'+GR.done+'</div>';  form.onsubmit=function(e){e.preventDefault()}; }
     else { btn.disabled=false; btn.textContent='Отримати презентацію'; err.textContent='Не вдалося надіслати. Спробуйте ще раз або напишіть нам напряму.'; }

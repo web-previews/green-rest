@@ -9,52 +9,24 @@
 <meta name="theme-color" content="#0C2D1C"/>
 <link rel="preload" href="../assets/fonts/roxborough.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="../assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="../assets/brand.css?v=4"/>
+<link rel="stylesheet" href="../assets/brand.css?v=5"/>
 </head>
 <body>
 <header class="hd"><div class="wrap">
   <a href="#top" aria-label="Green Rest"><img src="../assets/logo-line-green.png" alt="Green Rest" width="191" height="22"/></a>
-  <a class="btn sm" href="#form"><span class="lg">Отримати презентацію</span><span class="sm2">Презентація</span></a>
 </div></header>
+<div class="cover" role="img" aria-label="Готельний комплекс Green Rest серед карпатського лісу"></div>
 
-<main id="top">
-<section class="hero"><div class="wrap">
-  <div>
-    <h1>Інвестуйте В Мережу Green Rest</h1>
-    <p class="lead">Готельна нерухомість у Карпатах з потенціалом капіталізації та пасивного доходу</p>
-    <ul class="facts">
-      <li><b>до 10%</b>прогнозована річна дохідність Family</li>
-      <li><b>80%+</b>апартаментів Family вже продано</li>
-      <li><b>IV кв. 2026</b>запуск комплексу Family</li>
-    </ul>
-    <a class="btn" href="#form">Отримати презентацію</a>
-  </div>
-  <figure class="shot">
-    <img src="../assets/hero.webp" alt="Green Rest Family серед карпатського лісу, вид зверху" width="1000" height="1250"/>
-    <figcaption>Green Rest Family. Перший готель мережі в Карпатах</figcaption>
-  </figure>
-</div></section>
+<main class="col" id="top">
+  <h1>Інвестуйте В Мережу Green Rest</h1>
+  <p class="lead">Готельна нерухомість у Карпатах з потенціалом капіталізації та пасивного доходу</p>
+  <p class="note">Подивіться коротке відео про Green Rest: що вже реалізовано, які можливості для інвестування доступні сьогодні та як працює наша інвестиційна модель.</p>
 
-<section class="sec dk vsec"><div class="wrap">
-  <h2>Подивіться Відео</h2>
-  <p>Коротко про Green Rest: що вже реалізовано, які можливості для інвестування доступні сьогодні та як працює наша інвестиційна модель.</p>
-  <div class="video">
+  <div class="video inline">
     <iframe src="https://www.youtube-nocookie.com/embed/CvYL8T3Sjxs?rel=0" title="Green Rest за 4 хвилини: проєкти, інвестиції та розвиток мережі" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-</div></section>
 
-<section class="sec fsec"><div class="wrap">
-  <div class="side">
-    <h2>Отримайте Презентацію Проєктів</h2>
-    <p>Актуальні пропозиції та консультація менеджера. Заповнення займе менше хвилини.</p>
-    <div class="pics">
-      <img src="../assets/courtyard.webp" alt="Двір готелю з фонтаном" width="400" height="533" loading="lazy"/>
-      <img src="../assets/wellness.webp" alt="Басейн у SPA-центрі" width="400" height="533" loading="lazy"/>
-      <img src="../assets/room.webp" alt="Номер преміум-класу" width="400" height="533" loading="lazy"/>
-    </div>
-  </div>
-
-  <form class="fc" id="form" novalidate>
+  <form class="fc plain" id="form" novalidate>
     <div id="fbody">
       <label class="lb" for="nm">Ваше імʼя <i>*</i></label>
       <input class="fld" id="nm" type="text" autocomplete="name" placeholder="Введіть ваше імʼя" required/>
@@ -63,14 +35,15 @@
       <input class="fld" id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380 XX XXX XX XX" required/>
 
       <fieldset class="opts">
-        <legend class="lb">Який проєкт вас цікавить? <i>*</i></legend>
-        <label class="opt"><input type="radio" name="project" value="Green Rest Family — запуск у IV кв. 2026 року"/><span class="mark"></span><span>Green Rest Family — запуск у IV кв. 2026 року</span></label>
-        <label class="opt"><input type="radio" name="project" value="Green Rest Seven — старт продажів"/><span class="mark"></span><span>Green Rest Seven — старт продажів</span></label>
-        <label class="opt"><input type="radio" name="project" value="Обидва проєкти"/><span class="mark"></span><span>Обидва проєкти</span></label>
+        <legend class="lb">Через який час розглядаєте інвестування? <i>*</i></legend>
+        <label class="opt"><input type="radio" name="timing" value="до місяця"/><span class="mark"></span><span>до місяця</span></label>
+        <label class="opt"><input type="radio" name="timing" value="1-2 місяці"/><span class="mark"></span><span>1-2 місяці</span></label>
+        <label class="opt"><input type="radio" name="timing" value="3-4 місяці"/><span class="mark"></span><span>3-4 місяці</span></label>
+        <label class="opt"><input type="radio" name="timing" value="4+ місяці"/><span class="mark"></span><span>4+ місяці</span></label>
       </fieldset>
 
       <fieldset class="opts">
-        <legend class="lb">Орієнтований бюджет інвестиції <i>*</i></legend>
+        <legend class="lb">Орієнтований бюджет інвестицій <i>*</i></legend>
         <label class="opt"><input type="radio" name="budget" value="До $100 000"/><span class="mark"></span><span>До $100 000</span></label>
         <label class="opt"><input type="radio" name="budget" value="$100 000–150 000"/><span class="mark"></span><span>$100 000–150 000</span></label>
         <label class="opt"><input type="radio" name="budget" value="$150 000–200 000"/><span class="mark"></span><span>$150 000–200 000</span></label>
@@ -83,30 +56,27 @@
       <p class="fine">Натискаючи кнопку, ви погоджуєтесь з <a href="../privacy.html" target="_blank" rel="noopener">політикою конфіденційності</a>.</p>
     </div>
   </form>
-</div></section>
+
+  <div class="disc">
+    <p>Прогнозована дохідність не гарантується. Інформація на сторінці не є публічною офертою або індивідуальною інвестиційною рекомендацією. Інвестиції пов’язані з ризиками.</p>
+  </div>
 </main>
 
-<footer class="foot dk"><div class="wrap">
-  <img src="../assets/logo-line-beige.png" alt="Green Rest" width="191" height="22"/>
-  <p>Прогнозована дохідність не гарантується. Інформація на сторінці не є публічною офертою або індивідуальною інвестиційною рекомендацією. Інвестиції пов’язані з ризиками.</p>
-  <p><a href="../privacy.html">Політика конфіденційності</a></p>
-</div></footer>
-
-<script src="../assets/lead.js?v=4"></script>
+<script src="../assets/lead.js?v=5"></script>
 <script>
 (function(){
   var form=document.getElementById('form'), err=document.getElementById('err'), btn=document.getElementById('go'), busy=false;
   form.addEventListener('submit',async function(e){
     e.preventDefault(); if(busy) return;
     var nm=document.getElementById('nm'), ph=document.getElementById('ph');
-    var pr=form.querySelector('input[name=project]:checked'), bu=form.querySelector('input[name=budget]:checked');
+    var ti=form.querySelector('input[name=timing]:checked'), bu=form.querySelector('input[name=budget]:checked');
     err.textContent='';
     if(!GR.validName(nm.value)){ err.textContent='Введіть ваше імʼя (мінімум 2 літери).'; nm.focus(); return }
     if(!GR.validPhone(ph.value)){ err.textContent='Введіть номер телефону у форматі +380 XX XXX XX XX.'; ph.focus(); return }
-    if(!pr){ err.textContent='Оберіть проєкт, який вас цікавить.'; return }
+    if(!ti){ err.textContent='Оберіть, через який час розглядаєте інвестування.'; return }
     if(!bu){ err.textContent='Оберіть орієнтований бюджет.'; return }
     busy=true; btn.disabled=true; btn.textContent='Надсилаємо…';
-    var ok=await GR.send({variant:'landing',name:nm.value.trim(),phone:ph.value.trim(),project:pr.value,budget:bu.value});
+    var ok=await GR.send({variant:"landing",name:nm.value.trim(),phone:ph.value.trim(),timing:ti.value,budget:bu.value});
     busy=false;
     if(ok){ document.getElementById('fbody').innerHTML='<div class="done">'+GR.done+'</div>'; }
     else { btn.disabled=false; btn.textContent='Отримати презентацію'; err.textContent='Не вдалося надіслати. Спробуйте ще раз або напишіть нам напряму.'; }
