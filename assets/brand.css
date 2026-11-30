@@ -153,3 +153,21 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 .qpage .opts{gap:6px;margin-bottom:14px}
 .qpage .opt{min-height:46px;padding:6px 14px}
 .qpage .q-s{margin-bottom:12px}
+
+/* форма: компактніше, щоб менше прокручувати */
+.fpage .cover{height:clamp(120px,22vh,210px)}
+.fpage .cover .logo{width:clamp(64px,9vh,88px);height:clamp(64px,9vh,88px);top:clamp(12px,2vh,20px)}
+.fpage .col{padding-top:clamp(16px,2.6vh,28px)}
+.fpage h1{font-size:clamp(28px,5vw,42px)}
+.fpage .lead{margin:10px 0 8px;font-size:clamp(17px,2.6vw,20px);line-height:1.35}
+.fpage .note{margin:0 0 16px;font-size:15.5px;line-height:1.5}
+.fpage .video.inline{margin-bottom:22px}
+.fpage .lb{margin-bottom:6px;font-size:13.5px}
+.fpage .fld{height:48px;margin-bottom:14px;font-size:17px}
+.fpage .opts{gap:6px;margin-bottom:16px}
+.fpage .opts.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fpage .opt{min-height:46px;padding:6px 12px;font-size:16px}
+.fpage .err{margin-bottom:8px}
+.fpage .fine{margin-top:10px}
+.fpage .disc{margin-top:24px}
+@media(max-width:519px){.fpage .opts.g2.wide{grid-template-columns:minmax(0,1fr)}}
