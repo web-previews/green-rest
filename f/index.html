@@ -3,25 +3,26 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Інвестуйте В Мережу Green Rest</title>
+<title>Інвестуйте в Мережу Green Rest</title>
 <meta name="description" content="Готельна нерухомість у Карпатах з потенціалом капіталізації та пасивного доходу. Подивіться відео та отримайте презентацію."/>
 <meta name="robots" content="noindex, nofollow"/>
 <meta name="theme-color" content="#0C2D1C"/>
 <link rel="preload" href="../assets/fonts/roxborough.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="../assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="../assets/brand.css?v=13"/>
+<link rel="stylesheet" href="../assets/brand.css?v=15"/>
 </head>
 <body class="fpage">
 <div class="cover" role="img" aria-label="Готельний комплекс Green Rest серед карпатського лісу"><img class="logo" src="../assets/logo-round.jpg" alt="Green Rest" width="110" height="110"/></div>
 
 <main class="col" id="top">
-  <h1>Інвестуйте В Мережу Green Rest</h1>
+  <h1>Інвестуйте в Мережу Green Rest</h1>
   <p class="lead">Готельна нерухомість у Карпатах з потенціалом капіталізації та пасивного доходу</p>
   <p class="note">Подивіться коротке відео про Green Rest: що вже реалізовано, які можливості для інвестування доступні сьогодні та як працює наша інвестиційна модель.</p>
 
   <div class="video inline">
-    <iframe src="https://www.youtube-nocookie.com/embed/Uay_857Ks04?rel=0" title="Green Rest за 4 хвилини" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <button class="yt" type="button" aria-label="Дивитись відео Green Rest за 4 хвилини"><img src="../assets/video-thumb.webp" alt="" width="1280" height="720"/><span class="play" aria-hidden="true"></span></button>
   </div>
+  <p class="ytlink"><a href="https://youtu.be/Uay_857Ks04" target="_blank" rel="noopener">Не відтворюється? Дивитись на YouTube</a></p>
 
   <form class="fc plain" id="form" novalidate>
     <div id="fbody">
@@ -59,6 +60,15 @@
   </div>
 </main>
 
+<script>
+document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/Uay_857Ks04?autoplay=1&rel=0';
+  f.title='Green Rest за 4 хвилини';
+  f.allow='autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+  f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
+  b.replaceWith(f); });});
+</script>
 <script src="../assets/lead.js?v=5"></script>
 <script>
 (function(){
