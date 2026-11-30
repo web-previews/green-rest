@@ -171,3 +171,9 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 .fpage .fine{margin-top:10px}
 .fpage .disc{margin-top:24px}
 @media(max-width:519px){.fpage .opts.g2.wide{grid-template-columns:minmax(0,1fr)}}
+
+/* сторінка з відео вгорі замість обкладинки */
+.vtop{background:var(--green) url(bg-green.webp) center/cover}
+.vtop .video{width:min(840px,100%);margin:0 auto;border-radius:0;box-shadow:none;background:#000}
+@media(min-width:900px){.vtop{padding:20px 0}.vtop .video{border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.45)}}
+.vpage .col{padding-top:clamp(22px,3.4vh,34px)}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Інвестуйте В Мережу Green Rest</title>
+<meta name="description" content="Готельна нерухомість у Карпатах з потенціалом капіталізації та пасивного доходу. Подивіться відео та отримайте презентацію."/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="theme-color" content="#0C2D1C"/>
+<link rel="preload" href="../assets/fonts/roxborough.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="../assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="../assets/brand.css?v=10"/>
+</head>
+<body class="fpage vpage">
+<div class="vtop"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Uay_857Ks04?rel=0" title="Green Rest за 4 хвилини" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
+
+<main class="col" id="top">
+  <h1>Інвестуйте В Мережу Green Rest</h1>
+  <p class="lead">Готельна нерухомість у Карпатах з потенціалом капіталізації та пасивного доходу</p>
+
+  <form class="fc plain" id="form" novalidate>
+    <div id="fbody">
+      <label class="lb" for="nm">Ваше імʼя <i>*</i></label>
+      <input class="fld" id="nm" type="text" autocomplete="name" placeholder="Введіть ваше імʼя" required/>
+
+      <label class="lb" for="ph">Номер телефону <i>*</i></label>
+      <input class="fld" id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380 XX XXX XX XX" required/>
+
+      <fieldset class="opts g2">
+        <legend class="lb">Через який час розглядаєте інвестування? <i>*</i></legend>
+        <label class="opt"><input type="radio" name="timing" value="до місяця"/><span class="mark"></span><span>до місяця</span></label>
+        <label class="opt"><input type="radio" name="timing" value="1-2 місяці"/><span class="mark"></span><span>1-2 місяці</span></label>
+        <label class="opt"><input type="radio" name="timing" value="3-4 місяці"/><span class="mark"></span><span>3-4 місяці</span></label>
+        <label class="opt"><input type="radio" name="timing" value="4+ місяці"/><span class="mark"></span><span>4+ місяці</span></label>
+      </fieldset>
+
+      <fieldset class="opts g2 wide">
+        <legend class="lb">Орієнтований бюджет інвестицій <i>*</i></legend>
+        <label class="opt"><input type="radio" name="budget" value="До $100 000"/><span class="mark"></span><span>До $100 000</span></label>
+        <label class="opt"><input type="radio" name="budget" value="$100 000–150 000"/><span class="mark"></span><span>$100 000–150 000</span></label>
+        <label class="opt"><input type="radio" name="budget" value="$150 000–200 000"/><span class="mark"></span><span>$150 000–200 000</span></label>
+        <label class="opt"><input type="radio" name="budget" value="Понад $200 000"/><span class="mark"></span><span>Понад $200 000</span></label>
+      </fieldset>
+
+      <input type="text" class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn full" type="submit" id="go">Отримати презентацію</button>
+      <p class="fine">Натискаючи кнопку, ви погоджуєтесь з <a href="../privacy.html" target="_blank" rel="noopener">політикою конфіденційності</a>.</p>
+    </div>
+  </form>
+
+  <div class="disc">
+    <p>Прогнозована дохідність не гарантується. Інформація на сторінці не є публічною офертою або індивідуальною інвестиційною рекомендацією. Інвестиції пов’язані з ризиками.</p>
+  </div>
+</main>
+
+<script src="../assets/lead.js?v=5"></script>
+<script>
+(function(){
+  var form=document.getElementById('form'), err=document.getElementById('err'), btn=document.getElementById('go'), busy=false;
+  form.addEventListener('submit',async function(e){
+    e.preventDefault(); if(busy) return;
+    var nm=document.getElementById('nm'), ph=document.getElementById('ph');
+    var ti=form.querySelector('input[name=timing]:checked'), bu=form.querySelector('input[name=budget]:checked');
+    err.textContent='';
+    if(!GR.validName(nm.value)){ err.textContent='Введіть ваше імʼя (мінімум 2 літери).'; nm.focus(); return }
+    if(!GR.validPhone(ph.value)){ err.textContent='Введіть номер телефону у форматі +380 XX XXX XX XX.'; ph.focus(); return }
+    if(!ti){ err.textContent='Оберіть, через який час розглядаєте інвестування.'; return }
+    if(!bu){ err.textContent='Оберіть орієнтований бюджет.'; return }
+    busy=true; btn.disabled=true; btn.textContent='Надсилаємо…';
+    var ok=await GR.send({variant:"landing-video",name:nm.value.trim(),phone:ph.value.trim(),timing:ti.value,budget:bu.value});
+    busy=false;
+    if(ok){ document.getElementById('fbody').innerHTML='<div class="done">'+GR.done+'</div>'; }
+    else { btn.disabled=false; btn.textContent='Отримати презентацію'; err.textContent='Не вдалося надіслати. Спробуйте ще раз або напишіть нам напряму.'; }
+  });
+})();
+</script>
+</body>
+</html>
