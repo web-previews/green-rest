@@ -139,3 +139,17 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 .fc.plain{background:transparent;border:0;box-shadow:none;padding:0}
 .disc{margin:40px 0 0;padding:0 0 48px;color:var(--ink-85);font-size:14px;line-height:1.5}
 .disc p{margin:0 0 10px}
+
+/* квіз: перше питання з варіантами має поміститися на першому екрані */
+.qpage .cover{height:clamp(110px,20vh,190px)}
+.qpage .cover .logo{width:clamp(64px,9vh,84px);height:clamp(64px,9vh,84px);top:clamp(12px,2vh,18px)}
+.qpage .col{padding-top:clamp(16px,2.6vh,28px)}
+.qpage h1{font-size:clamp(26px,4.4vw,40px)}
+.qpage .lead{margin:8px 0 0;font-size:clamp(16px,2.4vw,19px);line-height:1.35}
+.qpage .fc{margin-top:clamp(14px,2.4vh,24px)!important}
+.qpage .q-top{margin-bottom:6px}
+.qpage .bar{margin-bottom:14px}
+.qpage .q-t{font-size:clamp(23px,4.6vw,30px);margin-bottom:10px}
+.qpage .opts{gap:6px;margin-bottom:14px}
+.qpage .opt{min-height:46px;padding:6px 14px}
+.qpage .q-s{margin-bottom:12px}
