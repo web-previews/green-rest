@@ -203,3 +203,13 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 .qpage.vpage h1{font-size:clamp(24px,4vw,34px)}
 .qpage.vpage .lead{display:none}
 @media(min-width:900px){.qpage.vpage .vtop{padding:14px 0}}
+
+/* вирівняти фото за шириною колонки (700px): рівна композиція і чіткіше зображення */
+@media(min-width:740px){
+  .fpage .cover,.qpage .cover{width:min(700px,100% - 40px);margin:24px auto 0;background-position:center 30%;border-radius:18px;overflow:hidden}
+  .fpage .cover{height:244px}
+  .qpage .cover{height:200px}
+  .fpage .cover .logo,.qpage .cover .logo{left:16px;top:16px;width:80px;height:80px}
+}
+
+@media(max-height:620px) and (max-width:739px){.qpage .cover{height:92px}.qpage .cover .logo{width:56px;height:56px;top:10px}}
