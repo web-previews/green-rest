@@ -196,3 +196,10 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 .video .yt:focus-visible{outline:3px solid var(--beige);outline-offset:-3px}
 
 .col{padding-bottom:clamp(32px,6vh,56px)}
+
+/* квіз з відео зверху */
+.qpage.vpage .vtop .video{width:min(560px,100%)}
+.qpage.vpage .col{padding-top:clamp(14px,2.4vh,24px)}
+.qpage.vpage h1{font-size:clamp(24px,4vw,34px)}
+.qpage.vpage .lead{display:none}
+@media(min-width:900px){.qpage.vpage .vtop{padding:14px 0}}
