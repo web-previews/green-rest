@@ -27,7 +27,8 @@ window.GR=(function(){
   };
   L.send=async function(fields){
     var eventId='lead_'+Date.now()+'_'+(Math.random().toString(36)+'000000').slice(2,8);
-    try{ if(typeof fbq==='function') fbq('track','Lead',{content_name:'green-rest'},{eventID:eventId}); }catch(e){}
+    /* Lead в піксель лише після успішної відправки; eventID той самий, що йде на сервер (дедуплікація з CAPI) */
+    var fire=function(){ try{ if(typeof fbq==='function') fbq('track','Lead',{content_name:'green-rest'},{eventID:eventId}); }catch(e){} };
     var q=new URLSearchParams(location.search), utm={};
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){ if(q.get(k)) utm[k]=q.get(k) });
     var hp=document.getElementById('hp');
@@ -35,12 +36,12 @@ window.GR=(function(){
     /* сервер приймає поля experience/amount і варіанти landing/quiz: timing і budget передаємо ними */
     payload.experience=fields.timing||''; payload.amount=fields.budget||'';
     if(payload.variant==='landing-video') payload.variant='landing';
-    if(!L.endpoint){ console.info('[green-rest] тестовий режим, заявку не надіслано:',payload); return true; }
+    if(!L.endpoint){ console.info('[green-rest] тестовий режим, заявку не надіслано:',payload); fire(); return true; }
     for(var a=1;a<=3;a++){
       try{
         var c=new AbortController(), t=setTimeout(function(){c.abort()},25000);
         var r=await fetch(L.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:c.signal}); clearTimeout(t);
-        if(r.ok) return true; console.error('lead HTTP',r.status,'спроба',a);
+        if(r.ok){ fire(); return true; } console.error('lead HTTP',r.status,'спроба',a);
       }catch(e){ console.error('lead',e,'спроба',a) }
       await new Promise(function(res){setTimeout(res,a*1000)});
     }
