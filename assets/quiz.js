@@ -1,13 +1,14 @@
-/* Квіз Green Rest: проєкт, бюджет, контакти. Питання як у їхній лід-формі Facebook. Потребує lead.js. */
+/* Квіз Green Rest: час, бюджет, зручний спосіб звʼязку, контакти. Питання як у їхній лід-формі Facebook. Потребує lead.js. */
 (function(){
   var privacy=(document.currentScript&&document.currentScript.dataset.privacy)||'privacy.html';
   var steps=[
     {id:'timing', type:'single', title:'Через який час розглядаєте інвестування?', opts:['до місяця','1-2 місяці','3-4 місяці','4+ місяці']},
     {id:'budget', type:'single', title:'Орієнтований бюджет інвестицій', opts:['До $100 000','$100 000–150 000','$150 000–200 000','Понад $200 000']},
+    {id:'contact', type:'single', title:'Як вам зручніше отримати презентацію?', opts:['Телефонний дзвінок','Viber','Telegram','WhatsApp']},
     {id:'contacts', type:'form', title:'Куди надіслати презентацію?', sub:'Залиште контакти, і менеджер звʼяжеться з вами.'}
   ];
   var esc=GR.esc, body=document.getElementById('qbody'), form=document.getElementById('qf'), cur=0, busy=false,
-      ans={timing:'',budget:'',name:'',phone:'',agree:false};
+      ans={timing:'',budget:'',contact:'',name:'',phone:'',agree:false};
 
   function render(){
     var s=steps[cur], total=steps.length, html='';
@@ -55,7 +56,7 @@
     ans.agree=document.getElementById('ag').checked;
     if(!ans.agree){ err.textContent='Поставте галочку згоди.'; document.getElementById('ag').focus(); return }
     busy=true; btn.disabled=true; btn.textContent='Надсилаємо…';
-    var ok=await GR.send({variant:'quiz',name:nm.trim(),phone:ph.trim(),timing:ans.timing,budget:ans.budget});
+    var ok=await GR.send({variant:'quiz',name:nm.trim(),phone:ph.trim(),timing:ans.timing,budget:ans.budget,contact:ans.contact});
     busy=false;
     if(ok){ body.innerHTML='<div class="done">'+GR.done+'</div>';  form.onsubmit=function(e){e.preventDefault()}; }
     else { btn.disabled=false; btn.textContent='Отримати презентацію'; err.textContent='Не вдалося надіслати. Спробуйте ще раз або напишіть нам напряму.'; }
