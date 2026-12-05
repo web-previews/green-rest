@@ -7,7 +7,7 @@
     {id:'contacts', type:'form', title:'Куди надіслати презентацію?', sub:'Залиште контакти, і менеджер звʼяжеться з вами.'}
   ];
   var esc=GR.esc, body=document.getElementById('qbody'), form=document.getElementById('qf'), cur=0, busy=false,
-      ans={timing:'',budget:'',name:'',phone:''};
+      ans={timing:'',budget:'',name:'',phone:'',agree:false};
 
   function render(){
     var s=steps[cur], total=steps.length, html='';
@@ -23,6 +23,7 @@
     } else {
       html+='<label class="lb" for="nm">Ваше імʼя</label><input class="fld" id="nm" type="text" placeholder="Введіть ваше імʼя" autocomplete="name" value="'+esc(ans.name)+'" required/>';
       html+='<label class="lb" for="ph">Номер телефону</label><input class="fld" id="ph" type="tel" placeholder="+380 XX XXX XX XX" autocomplete="tel" inputmode="tel" value="'+esc(ans.phone)+'" required/>';
+      html+='<label class="agree"><input type="checkbox" id="ag"'+(ans.agree?' checked':'')+'/><span>Погоджуюсь, щоб зі мною звʼязалися</span></label>';
     }
     html+='<p class="err" id="err" role="alert"></p>';
     html+='<div class="q-nav"><button type="button" class="back" id="back" aria-label="Назад"'+(cur===0?' hidden':'')+'>←</button>'+(s.type==='form'?'<button type="button" class="btn" id="next">Отримати презентацію</button>':'')+'</div>';
@@ -41,6 +42,7 @@
       var btn=document.getElementById('next');
       btn.addEventListener('click',function(){ submit(err,btn) });
       form.onsubmit=function(e){e.preventDefault(); submit(err,btn)};
+      document.getElementById('ag').addEventListener('change',function(e){ if(e.target.checked && err.textContent==='Поставте галочку згоди.') err.textContent='' });
       document.getElementById('nm').focus({preventScroll:true});
     }
   }
@@ -50,6 +52,8 @@
     var nm=document.getElementById('nm').value, ph=document.getElementById('ph').value; ans.name=nm; ans.phone=ph; err.textContent='';
     if(!GR.validName(nm)){ err.textContent='Введіть ваше імʼя (мінімум 2 літери).'; document.getElementById('nm').focus(); return }
     if(!GR.validPhone(ph)){ err.textContent='Введіть номер телефону у форматі +380 XX XXX XX XX.'; document.getElementById('ph').focus(); return }
+    ans.agree=document.getElementById('ag').checked;
+    if(!ans.agree){ err.textContent='Поставте галочку згоди.'; document.getElementById('ag').focus(); return }
     busy=true; btn.disabled=true; btn.textContent='Надсилаємо…';
     var ok=await GR.send({variant:'quiz',name:nm.trim(),phone:ph.trim(),timing:ans.timing,budget:ans.budget});
     busy=false;

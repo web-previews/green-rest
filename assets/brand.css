@@ -78,6 +78,11 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 .fld::placeholder{color:rgba(12,45,28,.55)}
 .fld:focus-visible{outline:3px solid var(--green);outline-offset:0;border-color:var(--green)}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.agree{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px;cursor:pointer;font-size:16px;line-height:1.4}
+.agree input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--green);border-radius:6px;background:#fff center/18px no-repeat;cursor:pointer;transition:background-color .2s}
+.agree input:checked{background-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFE1CF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.agree span{padding-top:2px}
+.agree:has(input:focus-visible){outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
 .err{margin:0 0 12px;color:var(--err);font-size:15px;font-weight:500}
 .err:empty{display:none}
 .fine{margin:14px 0 0;color:var(--ink-85);font-size:14px;line-height:1.45}

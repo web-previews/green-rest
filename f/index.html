@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png"/>
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"/>
-<link rel="stylesheet" href="../assets/brand.css?v=21"/>
+<link rel="stylesheet" href="../assets/brand.css?v=22"/>
 </head>
 <body class="fpage">
 <div class="cover" role="img" aria-label="Готельний комплекс Green Rest серед карпатського лісу"><img class="logo" src="../assets/logo-round.jpg" alt="Green Rest" width="110" height="110"/></div>
@@ -51,6 +51,7 @@
         <label class="opt"><input type="radio" name="budget" value="Понад $200 000"/><span class="mark"></span><span>Понад $200 000</span></label>
       </fieldset>
 
+      <label class="agree"><input type="checkbox" id="ag"/><span>Погоджуюсь, щоб зі мною звʼязалися</span></label>
       <input type="text" class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"/>
       <p class="err" id="err" role="alert"></p>
       <button class="btn full" type="submit" id="go">Отримати презентацію</button>
@@ -72,6 +73,7 @@ document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',
 <script>
 (function(){
   var form=document.getElementById('form'), err=document.getElementById('err'), btn=document.getElementById('go'), busy=false;
+  document.getElementById('ag').addEventListener('change',function(e){ if(e.target.checked && err.textContent==='Поставте галочку згоди.') err.textContent='' });
   form.addEventListener('submit',async function(e){
     e.preventDefault(); if(busy) return;
     var nm=document.getElementById('nm'), ph=document.getElementById('ph');
@@ -81,6 +83,7 @@ document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',
     if(!GR.validPhone(ph.value)){ err.textContent='Введіть номер телефону у форматі +380 XX XXX XX XX.'; ph.focus(); return }
     if(!ti){ err.textContent='Оберіть, через який час розглядаєте інвестування.'; return }
     if(!bu){ err.textContent='Оберіть орієнтований бюджет.'; return }
+    if(!document.getElementById('ag').checked){ err.textContent='Поставте галочку згоди.'; document.getElementById('ag').focus(); return }
     busy=true; btn.disabled=true; btn.textContent='Надсилаємо…';
     var ok=await GR.send({variant:"landing",name:nm.value.trim(),phone:ph.value.trim(),timing:ti.value,budget:bu.value});
     busy=false;
